@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Works Gallery — Shri Anjaneya Woodworks</title>
+  <meta
+    name="description"
+    content="Browse photos of different types of woodwork at Shri Anjaneya Woodworks: Teak Main Doors, Cots & Beds, Tables & Chairs, Kitchen Cabinetry, and Complete House Woodwork."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html#top" class="brand-logo" aria-label="Shri Anjaneya Woodworks Home">
+        <svg class="logo-mark" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="4" stroke="currentColor" stroke-width="2" />
+          <path d="M10 30V13L20 8L30 13V30" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          <path d="M15 30V18.5L20 15.5L25 18.5V30" stroke="#2E4A3E" stroke-width="2" stroke-linejoin="round" />
+          <line x1="20" y1="8" x2="20" y2="30" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Shri Anjaneya</span>
+          <span class="brand-tagline">Woodworks &bull; Est. 20+ Yrs</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#portfolio">Portfolio</a></li>
+          <li><a href="works.html" class="nav-active" aria-current="page">Works Gallery</a></li>
+          <li><a href="index.html#process">Process</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html#quote" class="btn btn-primary btn-sm">Request a Quote</a>
+        <button
+          class="mobile-menu-toggle"
+          id="mobileMenuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <ul class="mobile-nav-links">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#portfolio">Portfolio</a></li>
+        <li><a href="works.html">Works Gallery</a></li>
+        <li><a href="index.html#process">Process</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="index.html#quote" class="btn btn-primary btn-block">Request a Quote</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= PAGE BANNER ================= -->
+    <section class="works-hero">
+      <div class="container">
+        <div class="works-hero-inner">
+          <div>
+            <a href="index.html" class="back-home-link">&larr; Back to Home</a>
+            <span class="section-eyebrow">Shri Anjaneya Woodworks &bull; Photo Showcase</span>
+            <h1 class="works-page-title">Different Types of Woodwork</h1>
+            <p class="works-page-subtitle">
+              Explore our work organized by category—from Burma Teak main doors and solid wood cots to dining tables, chairs, kitchen cabinetry, and complete house woodwork. Click any photo to enlarge and view wood details.
+            </p>
+          </div>
+          <div class="works-hero-contact">
+            <span class="detail-label">Call for Custom Orders</span>
+            <a href="tel:+919949279918" class="works-phone-link">+91 99492 79918</a>
+            <a href="tel:+918328138864" class="works-phone-link">+91 83281 38864</a>
+            <span class="works-address-note">2nd Railway Gate, Behind Maa Mart, Shivalayam Road</span>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="works-filter-bar" role="tablist" aria-label="Filter woodwork categories">
+          <button class="filter-btn active" data-works-filter="all" role="tab" aria-selected="true">
+            All Types <span class="filter-count">10</span>
+          </button>
+          <button class="filter-btn" data-works-filter="doors-beds" role="tab" aria-selected="false">
+            Doors &amp; Cots/Beds <span class="filter-count">2</span>
+          </button>
+          <button class="filter-btn" data-works-filter="tables-chairs" role="tab" aria-selected="false">
+            Tables &amp; Chairs <span class="filter-count">3</span>
+          </button>
+          <button class="filter-btn" data-works-filter="kitchen-cabinetry" role="tab" aria-selected="false">
+            Kitchens &amp; Cabinetry <span class="filter-count">2</span>
+          </button>
+          <button class="filter-btn" data-works-filter="house-woodwork" role="tab" aria-selected="false">
+            House Woodwork &amp; Repair <span class="filter-count">3</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORY 1: DOORS & BEDS ================= -->
+    <section class="section works-category-section" data-works-group="doors-beds" id="doors-beds">
+      <div class="container">
+        <div class="category-heading-row">
+          <div>
+            <span class="section-eyebrow">01 &bull; Entrances &amp; Bedrooms</span>
+            <h2 class="category-title">Main Doors, Pooja Doors &amp; Solid Wood Beds</h2>
+            <p class="category-desc">
+              Hand-carved Burma Teak entrance doors, Sal wood frames, and heavy-duty Rosewood &amp; Teak cots built for generations.
+            </p>
+          </div>
+          <a href="index.html?type=Main%20Doors%20%26%20Window%20Frames#quote" class="btn btn-outline-dark">
+            Get Quote for Doors &amp; Beds
+          </a>
+        </div>
+
+        <div class="works-grid">
+          <article
+            class="work-photo-card"
+            data-work-title="Carved Burma Teak Main Entrance Double Door"
+            data-work-category="Doors &amp; Cots/Beds"
+            data-work-type="Main Doors &amp; Window Frames"
+            data-work-wood="Burma Teak (Sagwan)"
+            data-work-timeline="3&ndash;4 Weeks"
+            data-work-dimensions="7ft H &times; 4ft W &times; 2&quot; Thick"
+            data-work-desc="Traditional South Indian lotus medallions and temple border carving on solid Burma Teak, paired with antique brass pull handles and recessed brass bells."
+          >
+            <button type="button" class="work-photo-trigger" aria-label="View Carved Burma Teak Main Entrance Double Door">
+              <img src="assets/portfolio-teak-door.jpg" alt="Carved Burma Teak main entrance double door with brass handles" loading="lazy" />
+              <span class="zoom-badge">View Larger</span>
+            </button>
+            <div class="work-photo-info">
+              <h3>Carved Burma Teak Main Entrance Door</h3>
+              <p class="work-meta-line">Burma Teak &bull; Brass Fittings &bull; 3&ndash;4 Weeks</p>
+            </div>
+          </article>
+
+          <article
+            class="work-photo-card"
+            data-work-title="Rosewood King Cot &amp; Bedroom Armchair"
+            data-work-category="Doors &amp; Cots/Beds"
+            data-work-type="Tables, Chairs &amp; Beds"
+            data-work-wood="Indian Rosewood &amp; Teak"
+            data-work-timeline="4 Weeks"
+            data-work-dimensions="78&quot; L &times; 72&quot; W King Bed + Chair"
+            data-work-desc="Squeak-free mortise-and-tenon king bed with slatted backrest, matching side tables, and a solid carved wooden armchair in warm satin polish."
+          >
+            <button type="button" class="work-photo-trigger" aria-label="View Rosewood King Cot and Bedroom Armchair">
+              <img src="assets/portfolio-rosewood-bed.jpg" alt="Handcrafted Indian Rosewood and Teak king bed with side tables and armchair" loading="lazy" />
+              <span class="zoom-badge">View Larger</span>
+            </button>
+            <div class="work-photo-info">
+              <h3>Rosewood King Cot &amp; Bedroom Chair</h3>
+              <p class="work-meta-line">Rosewood &amp; Teak &bull; 4 Weeks</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORY 2: TABLES & CHAIRS ================= -->
+    <section class="section works-category-section works-alt-bg" data-works-group="tables-chairs" id="tables-chairs">
+      <div class="container">
+        <div class="category-heading-row">
+          <div>
+            <span class="section-eyebrow">02 &bull; Living &amp; Dining</span>
+            <h2 class="category-title">Dining Tables, Chairs &amp; Custom Slab Tables</h2>
+            <p class="category-desc">
+              Sturdy solid wood dining sets, matching benches, living room chairs, and bespoke single-slab centerpiece tables.
+            </p>
+          </div>
+          <a href="index.html?type=Tables%2C%20Chairs%20%26%20Beds#quote" class="btn btn-outline-dark">
+            Get Quote for Tables &amp; Chairs
+          </a>
+        </div>
+
+        <div class="works-grid works-grid-3">
+          <article
+            class="work-photo-card"
+            data-work-title="6-Seater Rosewood Family Dining Table"
+            data-work-category="Tables &amp; Chairs"
+            data-work-type="Tables, Chairs &amp; Beds"
+            data-work-wood="Indian Rosewood (Sheesham)"
+            data-work-timeline="4&ndash;5 Weeks"
+            data-work-dimensions="72&quot; L &times; 38&quot; W &times; 30&quot; H"
+            data-work-desc="Solid rosewood dining table with gently tapered legs, exposed joinery accents, and a waterproof matte PU finish."
+          >
+            <button type="button" class="work-photo-trigger" aria-label="View 6-Seater Rosewood Family Dining Table">
+              <img src="assets/portfolio-dining-walnut.jpg" alt="Solid Indian Rosewood 6-seater dining table with chairs" loading="lazy" />
+              <span class="zoom-badge">View Larger</span>
+            </button>
+            <div class="work-photo-info">
+              <h3>6-Seater Rosewood Dining Table</h3>
+              <p class="work-meta-line">Indian Rosewood &bull; 4&ndash;5 Weeks</p>
+            </div>
+          </article>
+
+          <article
+            class="work-photo-card"
+            data-work-title="Nilambur Teak Trestle Table &amp; Bench"
+            data-work-category="Tables &amp; Chairs"
+            data-work-type="Tables, Chairs &amp; Beds"
+            data-work-wood="Nilambur Teak"
+            data-work-timeline="4 Weeks"
+            data-work-dimensions="84&quot; L &times; 38&quot; W &times; 30&quot; H"
+            data-work-desc="Heavy timber trestle base with pinned mortise-and-tenon stretchers and a matching solid teak bench that tucks neatly underneath."
+          >
+            <button type="button" class="work-photo-trigger" aria-label="View Nilambur Teak Trestle Table and Bench">
+              <img src="assets/portfolio-dining-oak.jpg" alt="Nilambur Teak trestle dining table with matching solid bench" loading="lazy" />
+              <span class="zoom-badge">View Larger</span>
+            </button>
+            <div class="work-photo-info">
+              <h3>Nilambur Teak Trestle Table &amp; Bench</h3>
+              <p class="work-meta-line">Nilambur Teak &bull; 4 Weeks</p>
+            </div>
+          </article>
+
+          <article
+            class="work-photo-card"
+            data-work-title="Live-Edge Solid Timber Slab Dining Table"
+            data-work-category="Tables &amp; Chairs"
+            data-work-type="Tables, Chairs &amp; Beds"
+            data-work-wood="Seasoned Natural Edge Timber"
+            data-work-timeline="5 Weeks"
+            data-work-dimensions="96&quot; L &times; 42&quot; W &times; 30&quot; H"
+            data-work-desc="Custom natural live-edge dining slab paired with matching solid wood benches, hand-planed smooth and finished in matte protective oil."
+          >
+            <button type="button" class="work-photo-trigger" aria-label="View Live-Edge Solid Timber Slab Dining Table">
+              <img src="assets/hero-workshop.jpg" alt="Handcrafted live-edge solid wood dining table and benches in workshop" loading="lazy" />
+              <span class="zoom-badge">View Larger</span>
+            </button>
+            <div class="work-photo-info">
+              <h3>Live-Edge Slab Table &amp; Benches</h3>
+              <p class="work-meta-line">Solid Timber &bull; 5 Weeks</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORY 3: KITCHEN & CABINETRY ================= -->
+    <section class="section works-category-section" data-works-group="kitchen-cabinetry" id="kitchen-cabinetry">
+      <div class="container">
+        <div class="category-heading-row">
+          <div>
+            <span class="section-eyebrow">03 &bull; Kitchens &amp; Dining Storage</span>
+            <h2 class="category-title">Kitchen Cabinetry &amp; Crockery Showcases</h2>
+            <p class="category-desc">
+              Waterproof BWP marine-ply &amp; solid teak kitchen units, tall pantry cupboards, and fluted-glass crockery units.
+            </p>
+          </div>
+          <a href="index.html?type=Kitchen%20Cabinetry%20%26%20Wardrobes#quote" class="btn btn-outline-dark">
+            Get Quote for Cabinetry
+          </a>
+        </div>
+
+        <div class="works-grid">
+          <article
+            class="work-photo-card"
+            data-work-title="Custom Teak &amp; BWP Kitchen Cabinetry"
+            data-work-category="Kitchens &amp; Cabinetry"
+            data-work-type="Kitchen Cabinetry &amp; Wardrobes"
+            data-work-wood="Nilambur Teak &amp; Marine Ply"
+            data-work-timeline="6&ndash;8 Weeks"
+            data-work-dimensions="Full L-Shape + Center Island"
+            data-work-desc="Built for Indian kitchens with boiling-waterproof carcasses, solid teak shutter frames, deep masala/utensil drawers, and brass pulls."
+          >
+            <button type="button" class="work-photo-trigger" aria-label="View Custom Teak Kitchen Cabinetry">
+              <img src="assets/portfolio-kitchen-oak.jpg" alt="Custom wooden kitchen cabinetry with center island and brass hardware" loading="lazy" />
+              <span class="zoom-badge">View Larger</span>
+            </button>
+            <div class="work-photo-info">
+              <h3>Custom Teak &amp; BWP Kitchen</h3>
+              <p class="work-meta-line">Nilambur Teak &amp; BWP Ply &bull; 6&ndash;8 Weeks</p>
+            </div>
+          </article>
+
+          <article
+            class="work-photo-card"
+            data-work-title="Fluted Glass Crockery &amp; Dining Unit"
+            data-work-category="Kitchens &amp; Cabinetry"
+            data-work-type="Kitchen Cabinetry &amp; Wardrobes"
+            data-work-wood="Rosewood &amp; Teak"
+            data-work-timeline="5 Weeks"
+            data-work-dimensions="8ft W &times; 8.5ft H"
+            data-work-desc="Dining-room crockery showcase with illuminated reeded glass shutters, stone serving counter, and deep cutlery drawers."
+          >
+            <button type="button" class="work-photo-trigger" aria-label="View Fluted Glass Crockery Unit">
+              <img src="assets/portfolio-cabinetry-walnut.jpg" alt="Dark hardwood crockery unit with fluted glass doors and brass pulls" loading="lazy" />
+              <span class="zoom-badge">View Larger</span>
+            </button>
+            <div class="work-photo-info">
+              <h3>Fluted Glass Crockery Showcase</h3>
+              <p class="work-meta-line">Rosewood &amp; Teak &bull; 5 Weeks</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORY 4: HOUSE WOODWORK & REPAIR ================= -->
+    <section class="section works-category-section works-alt-bg" data-works-group="house-woodwork" id="house-woodwork">
+      <div class="container">
+        <div class="category-heading-row">
+          <div>
+            <span class="section-eyebrow">04 &bull; Complete Interiors &amp; Rebuilding</span>
+            <h2 class="category-title">All House Woodwork, Built-ins &amp; Restoration</h2>
+            <p class="category-desc">
+              Living room showcase walls, study shelves, entryway shoe benches, and neat repair, re-polishing &amp; rebuilding of older furniture.
+            </p>
+          </div>
+          <a href="index.html?type=All%20Types%20of%20House%20Woodwork#quote" class="btn btn-outline-dark">
+            Get Quote for House Woodwork
+          </a>
+        </div>
+
+        <div class="works-grid works-grid-3">
+          <article
+            class="work-photo-card"
+            data-work-title="Living Room Showcase &amp; Library Wall"
+            data-work-category="House Woodwork &amp; Repair"
+            data-work-type="All Types of House Woodwork"
+            data-work-wood="Teak Trim &amp; Veneer"
+            data-work-timeline="5 Weeks"
+            data-work-dimensions="14ft W &times; 9.5ft H"
+            data-work-desc="Wall-to-wall custom shelving, closed lower cabinets, warm showcase lighting, and an integrated cushioned window seating bench."
+          >
+            <button type="button" class="work-photo-trigger" aria-label="View Living Room Showcase and Library Wall">
+              <img src="assets/portfolio-builtins-library.jpg" alt="Floor-to-ceiling built-in wooden library and living room showcase wall" loading="lazy" />
+              <span class="zoom-badge">View Larger</span>
+            </button>
+            <div class="work-photo-info">
+              <h3>Living Room Showcase &amp; Study Wall</h3>
+              <p class="work-meta-line">Teak Trim &bull; Custom Lighting &bull; 5 Weeks</p>
+            </div>
+          </article>
+
+          <article
+            class="work-photo-card"
+            data-work-title="Foyer Footwear Bench &amp; Coat Unit"
+            data-work-category="House Woodwork &amp; Repair"
+            data-work-type="All Types of House Woodwork"
+            data-work-wood="Seasoned Teak Wood"
+            data-work-timeline="3 Weeks"
+            data-work-dimensions="9ft W &times; 8ft H"
+            data-work-desc="Entryway built-in featuring ventilated slatted wood backing, brass hooks, under-bench shoe drawers, and top storage cubbies."
+          >
+            <button type="button" class="work-photo-trigger" aria-label="View Foyer Footwear Bench and Coat Unit">
+              <img src="assets/portfolio-builtins-mudroom.jpg" alt="Custom wooden entryway shoe bench with slatted backrest and overhead cubbies" loading="lazy" />
+              <span class="zoom-badge">View Larger</span>
+            </button>
+            <div class="work-photo-info">
+              <h3>Foyer Footwear Bench &amp; Coat Unit</h3>
+              <p class="work-meta-line">Seasoned Teak &bull; 3 Weeks</p>
+            </div>
+          </article>
+
+          <article
+            class="work-photo-card"
+            data-work-title="Hand-Planing, Repair &amp; Furniture Rebuilding"
+            data-work-category="House Woodwork &amp; Repair"
+            data-work-type="Furniture Repair &amp; Re-polishing"
+            data-work-wood="Teak, Rosewood &amp; Heirloom Wood"
+            data-work-timeline="1&ndash;2 Weeks"
+            data-work-dimensions="Custom Repair &amp; Refinishing"
+            data-work-desc="Precision hand-planing, loose joint tightening, woodworm treatment, and complete melamine/PU re-polishing for doors, chairs, cots, and ancestral furniture."
+          >
+            <button type="button" class="work-photo-trigger" aria-label="View Hand-Planing, Repair and Furniture Rebuilding">
+              <img src="assets/about-craftsmanship.jpg" alt="Master carpenter hand-planing solid wood slab in workshop" loading="lazy" />
+              <span class="zoom-badge">View Larger</span>
+            </button>
+            <div class="work-photo-info">
+              <h3>Furniture Repair &amp; Re-Polishing</h3>
+              <p class="work-meta-line">Structural Repair &bull; 1&ndash;2 Weeks</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOTTOM CTA BANNER ================= -->
+    <section class="works-cta-banner">
+      <div class="container works-cta-inner">
+        <div>
+          <h2>Have a Custom Design or House Plan Ready?</h2>
+          <p>Share your measurements or inspiration photo, or visit our workshop at 2nd Railway Gate, Behind Maa Mart, Shivalayam Road.</p>
+        </div>
+        <div class="works-cta-actions">
+          <a href="index.html#quote" class="btn btn-primary btn-lg">Request a Free Quote</a>
+          <a href="tel:+919949279918" class="btn btn-outline-light btn-lg">Call 9949279918</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html#top" class="brand-logo brand-logo-light">
+          <svg class="logo-mark" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="4" stroke="currentColor" stroke-width="2" />
+            <path d="M10 30V13L20 8L30 13V30" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M15 30V18.5L20 15.5L25 18.5V30" stroke="#D7CCC8" stroke-width="2" stroke-linejoin="round" />
+            <line x1="20" y1="8" x2="20" y2="30" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">Shri Anjaneya</span>
+            <span class="brand-tagline">Woodworks</span>
+          </div>
+        </a>
+        <p class="footer-about">
+          20+ years of trusted South Indian craftsmanship—custom doors, chairs, tables, beds, furniture, and all types of house woodwork.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Workshop Address &amp; Phone</h4>
+        <address class="footer-text">
+          2nd Railway Gate, Behind Maa Mart,<br />
+          Shivalayam Road<br />
+          <span class="footer-note">Ph: <a href="tel:+919949279918">9949279918</a>, <a href="tel:+918328138864">8328138864</a></span>
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h4>Operating Hours</h4>
+        <ul class="footer-list">
+          <li><span>Mon &ndash; Sat:</span> 9:00 AM &ndash; 8:00 PM</li>
+          <li><span>Sunday:</span> 10:00 AM &ndash; 2:00 PM</li>
+          <li><span>Site Visits:</span> By Appointment</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Navigation</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Home Page</a></li>
+          <li><a href="works.html">Works Gallery Page</a></li>
+          <li><a href="index.html#services">Services &amp; Starting Prices</a></li>
+          <li><a href="index.html#quote">Request a Free Quote</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="currentYear"></span> Shri Anjaneya Woodworks. All rights reserved.</p>
+        <p class="license-info">
+          20+ Years Experience &bull; Custom Doors, Furniture &amp; Complete House Woodwork &bull; Shivalayam Road
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX MODAL WITH PREV / NEXT ================= -->
+  <div class="modal-backdrop" id="worksLightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="lightboxClose" aria-label="Close photo view">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-media lightbox-media">
+          <img id="lightboxImage" src="" alt="" />
+          <div class="lightbox-nav">
+            <button type="button" class="lightbox-arrow" id="lightboxPrev" aria-label="Previous photo">&larr; Prev</button>
+            <button type="button" class="lightbox-arrow" id="lightboxNext" aria-label="Next photo">Next &rarr;</button>
+          </div>
+          <div class="lightbox-thumbs" id="lightboxThumbs" hidden></div>
+        </div>
+        <div class="modal-content">
+          <span class="section-eyebrow" id="lightboxCategory"></span>
+          <h3 class="modal-title" id="lightboxTitle"></h3>
+          <p class="modal-description" id="lightboxDesc"></p>
+          <dl class="modal-specs">
+            <div>
+              <dt>Wood Used</dt>
+              <dd id="lightboxWood"></dd>
+            </div>
+            <div>
+              <dt>Timeline</dt>
+              <dd id="lightboxTimeline"></dd>
+            </div>
+            <div>
+              <dt>Dimensions</dt>
+              <dd id="lightboxDimensions"></dd>
+            </div>
+            <div>
+              <dt>Workshop</dt>
+              <dd>Shivalayam Road</dd>
+            </div>
+          </dl>
+          <a href="index.html#quote" class="btn btn-primary btn-block" id="lightboxQuoteLink">
+            Get Quote for This Work
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

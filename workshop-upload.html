@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Workshop Upload Portal — Shri Anjaneya Woodworks</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html#top" class="brand-logo" aria-label="Shri Anjaneya Woodworks Home">
+        <svg class="logo-mark" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="4" stroke="currentColor" stroke-width="2" />
+          <path d="M10 30V13L20 8L30 13V30" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          <path d="M15 30V18.5L20 15.5L25 18.5V30" stroke="#2E4A3E" stroke-width="2" stroke-linejoin="round" />
+          <line x1="20" y1="8" x2="20" y2="30" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Shri Anjaneya</span>
+          <span class="brand-tagline">Owner Upload Portal</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <span class="portal-mode-badge" id="portalModeBadge">Checking mode...</span>
+        <a href="works.html" class="btn btn-outline-dark btn-sm">View Works Page</a>
+        <a href="index.html#portfolio" class="btn btn-primary btn-sm">View Home Portfolio</a>
+        <button type="button" class="btn btn-outline-dark btn-sm" id="ownerSignOutBtn" hidden>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="works-hero">
+      <div class="container">
+        <span class="section-eyebrow">Private Workshop Endpoint</span>
+        <h1 class="works-page-title">Workshop Manager &amp; Quote Inbox</h1>
+        <p class="works-page-subtitle">
+          Upload new woodwork photos and review customer quote requests. When Supabase is configured in <code>supabase-config.js</code>, everything syncs live across GitHub Pages and all customer devices.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= OWNER SIGN-IN GATE (SHOWN WHEN SUPABASE IS ENABLED) ================= -->
+    <section class="section owner-auth-section" id="ownerAuthSection" hidden>
+      <div class="container">
+        <div class="owner-auth-card quote-form-card">
+          <span class="section-eyebrow">Owner Authentication</span>
+          <h2 class="section-title">Sign In to Manage Workshop</h2>
+          <p class="quote-lead">
+            Enter your Supabase owner email and password to upload or remove woodwork photos and view customer quote inquiries.
+          </p>
+
+          <form id="ownerLoginForm" class="quote-form" novalidate>
+            <div class="form-group">
+              <label for="ownerEmail">Owner Email <span class="required">*</span></label>
+              <input
+                type="email"
+                id="ownerEmail"
+                placeholder="owner@example.com"
+                required
+                autocomplete="username"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="ownerPassword">Password <span class="required">*</span></label>
+              <input
+                type="password"
+                id="ownerPassword"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+              />
+            </div>
+
+            <span class="field-error" id="ownerAuthError"></span>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="ownerLoginSubmitBtn">
+              Sign In to Portal
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PORTAL WORKSPACE ================= -->
+    <div id="portalWorkspace">
+      <section class="section upload-work-section" id="upload-work">
+        <div class="container">
+          <div class="upload-work-layout">
+            <div class="upload-work-intro">
+              <span class="section-eyebrow">Manage Uploaded Works</span>
+              <h2 class="section-title">Published Custom Works</h2>
+              <p class="quote-lead">
+                View or remove works you have uploaded from this portal. Built-in default showcase photos remain untouched.
+              </p>
+
+              <div class="uploaded-manager-list" id="uploadedWorksManager" aria-live="polite"></div>
+
+              <div class="upload-tips-card">
+                <h4>Sync Status</h4>
+                <ul id="portalModeDetails">
+                  <li>No links on the public website point to this page.</li>
+                  <li>Uploaded works blend cleanly into customer views without edit buttons.</li>
+                  <li>See <code>SETUP-SUPABASE.md</code> to connect cloud sync for GitHub Pages.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="quote-form-card">
+              <form id="uploadWorkForm" class="quote-form" novalidate>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="workTitle">Work Title <span class="required">*</span></label>
+                    <input
+                      type="text"
+                      id="workTitle"
+                      name="workTitle"
+                      placeholder="e.g. Carved Teak Pooja Door"
+                      required
+                    />
+                    <span class="field-error" id="workTitleError"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="workCategory">Work Category <span class="required">*</span></label>
+                    <select id="workCategory" name="workCategory" required>
+                      <option value="">Select work category...</option>
+                      <option value="doors-beds">Doors &amp; Cots/Beds</option>
+                      <option value="tables-chairs">Tables &amp; Chairs</option>
+                      <option value="kitchen-cabinetry">Kitchens &amp; Cabinetry</option>
+                      <option value="house-woodwork">House Woodwork &amp; Repair</option>
+                    </select>
+                    <span class="field-error" id="workCategoryError"></span>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="workWood">Wood Used <span class="required">*</span></label>
+                    <input
+                      type="text"
+                      id="workWood"
+                      name="workWood"
+                      placeholder="e.g. Burma Teak / Rosewood / Sal"
+                      required
+                    />
+                    <span class="field-error" id="workWoodError"></span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="workTimeline">Completion Timeline</label>
+                    <input
+                      type="text"
+                      id="workTimeline"
+                      name="workTimeline"
+                      placeholder="e.g. 3 Weeks"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="workDimensions">Dimensions / Size</label>
+                    <input
+                      type="text"
+                      id="workDimensions"
+                      name="workDimensions"
+                      placeholder="e.g. 7ft H x 4ft W"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="workFinish">Polish / Finish</label>
+                    <input
+                      type="text"
+                      id="workFinish"
+                      name="workFinish"
+                      placeholder="e.g. Natural Matte Melamine"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="workDescription">Work Details &amp; Description</label>
+                  <textarea
+                    id="workDescription"
+                    name="workDescription"
+                    rows="3"
+                    placeholder="Describe carving details, fittings, hardware, or room fit-out..."
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="workImagesInput">Upload Work Image(s) <span class="required">*</span></label>
+                  <div class="upload-dropzone" id="workImagesDropzone">
+                    <input
+                      type="file"
+                      id="workImagesInput"
+                      name="workImagesInput"
+                      accept="image/*"
+                      multiple
+                      class="upload-input"
+                    />
+                    <div class="upload-prompt">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                      </svg>
+                      <p><strong>Click to choose photos</strong> or drag &amp; drop images here</p>
+                      <span>JPG, PNG, or WEBP (1 to 4 photos per work)</span>
+                    </div>
+                  </div>
+                  <span class="field-error" id="workImagesError"></span>
+                  <ul class="uploaded-file-list" id="workPreviewList" aria-live="polite"></ul>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="publishWorkBtn">
+                  Publish Work to Gallery
+                </button>
+
+                <div class="upload-status-banner" id="uploadWorkStatus" hidden role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CUSTOMER QUOTE INQUIRIES INBOX ================= -->
+      <section class="section quote-inbox-section" id="quote-inbox">
+        <div class="container">
+          <div class="category-heading-row">
+            <div>
+              <span class="section-eyebrow">Customer Inquiries</span>
+              <h2 class="section-title">Submitted Quote Requests</h2>
+              <p class="quote-lead">
+                Review incoming customer inquiries, inspiration photos, and reply directly on WhatsApp (<strong>9949279918</strong>).
+              </p>
+            </div>
+            <div class="inbox-header-actions">
+              <button type="button" class="btn btn-outline-dark btn-sm" id="refreshInboxBtn">
+                Refresh Inbox
+              </button>
+              <a href="https://wa.me/919949279918" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark btn-sm">
+                Open WhatsApp Web &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div class="quote-inbox-list" id="quoteInboxList" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="currentYear"></span> Shri Anjaneya Woodworks &mdash; Private Workshop Upload Portal</p>
+        <p class="license-info">2nd Railway Gate, Behind Maa Mart, Shivalayam Road</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
